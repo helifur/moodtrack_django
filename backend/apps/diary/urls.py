@@ -1,11 +1,15 @@
-from django.urls import path
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
 
 from . import views
 
 app_name = "diary"
 
-# TODO: Add API endpoints for mood entries
+# API router
+router = DefaultRouter()
+router.register(r"entries", views.MoodEntryViewSet, basename="moodentry")
+
 urlpatterns = [
-    path("", views.main_page, name="main"),
-    path("statistics/", views.statistics_page, name="statistics"),
+    # API endpoints
+    path("", include(router.urls)),
 ]
