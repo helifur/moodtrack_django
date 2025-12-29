@@ -18,6 +18,14 @@ class UserSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ["id"]
 
+    def update(self, instance, validated_data):
+        if "avatar" in validated_data:
+            if validated_data["avatar"] == "" or validated_data["avatar"] is None:
+                if instance.avatar:
+                    instance.avatar.delete(save=False)
+                validated_data["avatar"] = None
+        return super().update(instance, validated_data)
+
 
 class UserRegistrationSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
