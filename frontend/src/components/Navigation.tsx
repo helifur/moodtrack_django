@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '../contexts/AuthContext'
 import './Navigation.css'
 
 const Navigation = () => {
     const location = useLocation()
+    const { isAuthenticated, user } = useAuth()
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
     const navItems = [
         { path: '/', label: 'Home' },
         { path: '/statistics', label: 'Statistics' },
-        { path: '/profile', label: 'Profile' },
     ]
 
     const toggleMobileMenu = () => {
@@ -37,6 +38,12 @@ const Navigation = () => {
                             </Link>
                         )
                     })}
+                    <Link
+                        to="/profile"
+                        className={`navigation-link ${location.pathname === '/profile' ? 'active' : ''}`}
+                    >
+                        {isAuthenticated && user ? user.username : 'Profile'}
+                    </Link>
                 </div>
 
                 {/* Mobile Menu Button */}
@@ -68,6 +75,13 @@ const Navigation = () => {
                         </Link>
                     )
                 })}
+                <Link
+                    to="/profile"
+                    className={`navigation-link-mobile ${location.pathname === '/profile' ? 'active' : ''}`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                >
+                    {isAuthenticated && user ? user.username : 'Profile'}
+                </Link>
             </div>
         </nav>
     )

@@ -77,7 +77,7 @@ const StatisticsPage = () => {
                         <p className="insight-text">
                             Based on your mood entries, you tend to experience a balanced
                             emotional state with occasional fluctuations. Your most common mood
-                            is neutral, suggesting a stable baseline. You show healthy emotional
+                            is calm, suggesting a stable baseline. You show healthy emotional
                             awareness by regularly tracking your feelings.
                         </p>
                         <p className="insight-hint">

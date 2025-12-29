@@ -76,11 +76,23 @@
     flex: 1;
 }
 
+.profile-name-surname {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 0.1rem;
+}
+
 .profile-username {
     font-size: 1.25rem;
     font-weight: 600;
     color: var(--color-text-primary);
     margin-bottom: 0.5rem;
+}
+
+.profile-email {
+    font-size: 0.875rem;
+    color: var(--color-text-tertiary);
 }
 
 .profile-bio {
@@ -106,6 +118,71 @@
     color: white;
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
+}
+
+/* Profile Edit Form */
+.profile-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.profile-form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.profile-cancel-button {
+    flex: 1;
+    padding: 0.875rem 1.5rem;
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+}
+
+.profile-cancel-button:hover:not(:disabled) {
+    background-color: var(--color-bg);
+    border-color: var(--color-text-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-cancel-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.profile-save-button {
+    flex: 1;
+    padding: 0.875rem 1.5rem;
+    background-color: var(--color-primary);
+    color: white;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.profile-save-button:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.profile-save-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.profile-save-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .preferences-list {

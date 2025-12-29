@@ -4,7 +4,7 @@ import './MainPage.css'
 // Mood options with emojis
 const MOODS = [
     { id: 'happy', emoji: '😊', label: 'Happy' },
-    { id: 'neutral', emoji: '😐', label: 'Neutral' },
+    { id: 'calm', emoji: '😐', label: 'Calm' },
     { id: 'sad', emoji: '😔', label: 'Sad' },
     { id: 'angry', emoji: '😡', label: 'Angry' },
     { id: 'tired', emoji: '😴', label: 'Tired' },
