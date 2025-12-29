@@ -1,10 +1,13 @@
 from django.contrib.auth.password_validation import validate_password
+from mooddiary import settings
 from rest_framework import serializers
 
 from .models import User
 
 
 class UserSerializer(serializers.ModelSerializer):
+    avatar = serializers.SerializerMethodField()
+
     class Meta:
         model = User
         fields = [
@@ -17,6 +20,13 @@ class UserSerializer(serializers.ModelSerializer):
             "avatar",
         ]
         read_only_fields = ["id"]
+
+    def get_avatar(self, obj):
+        if not obj.avatar:
+            return None
+
+        host = settings.BACKEND_MEDIA_HOST.rstrip("/")
+        return f"{host}{obj.avatar.url}"
 
     def update(self, instance, validated_data):
         if "avatar" in validated_data:
