@@ -5,6 +5,7 @@ import MainPage from './pages/MainPage'
 import RegisterPage from './pages/RegisterPage'
 import StatisticsPage from './pages/StatisticsPage'
 import ProfilePage from './pages/ProfilePage'
+import EntriesPage from './pages/EntriesPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import LoginPage from './pages/LoginPage'
 
@@ -30,6 +31,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <ProfilePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/entries"
+              element={
+                <ProtectedRoute>
+                  <EntriesPage />
                 </ProtectedRoute>
               }
             />

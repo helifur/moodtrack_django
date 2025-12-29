@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import { useAuth } from '../contexts/AuthContext'
+import { createMoodEntry } from '../utils/api'
+import type { CreateMoodEntryData } from '../utils/api'
+import Toast from '../components/Toast'
 import './MainPage.css'
 
 // Mood options with emojis
@@ -13,21 +17,37 @@ const MOODS = [
 type MoodId = (typeof MOODS)[number]['id']
 
 const MainPage = () => {
+    const { isAuthenticated } = useAuth()
     const [selectedMood, setSelectedMood] = useState<MoodId | null>(null)
     const [intensity, setIntensity] = useState(5)
     const [notes, setNotes] = useState('')
+    const [isLoading, setIsLoading] = useState(false)
+    const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null)
 
-    const handleSaveMood = () => {
+    const handleSaveMood = async () => {
         if (!selectedMood) return
 
-        // TODO: Integrate with backend API to save mood entry
-        // TODO: Add toast notification library (e.g., sonner, react-hot-toast)
-        alert('Mood saved! Your mood has been recorded successfully.')
+        setIsLoading(true)
+        try {
+            const data: CreateMoodEntryData = {
+                mood: selectedMood,
+                intensity,
+                notes: notes.trim() || undefined,
+            }
 
-        // Reset form after save
-        setSelectedMood(null)
-        setIntensity(5)
-        setNotes('')
+            await createMoodEntry(data)
+            setToast({ message: 'Mood saved successfully!', type: 'success' })
+
+            // Reset form after save
+            setSelectedMood(null)
+            setIntensity(5)
+            setNotes('')
+        } catch (error: any) {
+            const errorMessage = error?.detail || error?.message || 'Failed to save mood entry'
+            setToast({ message: errorMessage, type: 'error' })
+        } finally {
+            setIsLoading(false)
+        }
     }
 
     return (
@@ -105,11 +125,27 @@ const MainPage = () => {
                         onClick={handleSaveMood}
                         className="save-button"
                         type="button"
+                        disabled={isLoading || !isAuthenticated}
                     >
-                        Save Mood
+                        {isLoading ? 'Saving...' : 'Save Mood'}
                     </button>
                 )}
+
+                {!isAuthenticated && (
+                    <div className="auth-message">
+                        <p>Please log in to save your mood entries.</p>
+                    </div>
+                )}
             </div>
+
+            {/* Toast Notification */}
+            {toast && (
+                <Toast
+                    message={toast.message}
+                    type={toast.type}
+                    onClose={() => setToast(null)}
+                />
+            )}
         </div>
     )
 }

@@ -200,3 +200,75 @@ export const register = async (data: {
 
     return response.json()
 }
+
+// Mood Entry API
+export interface MoodEntry {
+    id: number
+    mood: 'happy' | 'calm' | 'sad' | 'angry' | 'tired'
+    date: string
+    intensity: number
+    notes: string
+}
+
+export interface CreateMoodEntryData {
+    mood: 'happy' | 'calm' | 'sad' | 'angry' | 'tired'
+    intensity: number
+    notes?: string
+}
+
+// Get all mood entries
+export const getMoodEntries = async (): Promise<MoodEntry[]> => {
+    const response = await apiRequest('/diary/entries/')
+    if (!response.ok) {
+        throw new Error('Failed to fetch mood entries')
+    }
+    const data = await response.json()
+    // Handle paginated response from DRF
+    if (data.results && Array.isArray(data.results)) {
+        return data.results
+    }
+    // If not paginated, return data directly (should be an array)
+    return Array.isArray(data) ? data : []
+}
+
+// Create mood entry
+export const createMoodEntry = async (data: CreateMoodEntryData): Promise<MoodEntry> => {
+    const response = await apiRequest('/diary/entries/', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    })
+
+    if (!response.ok) {
+        const error = await response.json()
+        throw error
+    }
+
+    return response.json()
+}
+
+// Update mood entry
+export const updateMoodEntry = async (id: number, data: Partial<CreateMoodEntryData>): Promise<MoodEntry> => {
+    const response = await apiRequest(`/diary/entries/${id}/`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+    })
+
+    if (!response.ok) {
+        const error = await response.json()
+        throw error
+    }
+
+    return response.json()
+}
+
+// Delete mood entry
+export const deleteMoodEntry = async (id: number): Promise<void> => {
+    const response = await apiRequest(`/diary/entries/${id}/`, {
+        method: 'DELETE',
+    })
+
+    if (!response.ok) {
+        const error = await response.json()
+        throw error
+    }
+}

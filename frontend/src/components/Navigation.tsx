@@ -10,6 +10,7 @@ const Navigation = () => {
 
     const navItems = [
         { path: '/', label: 'Home' },
+        { path: '/entries', label: 'Entries' },
         { path: '/statistics', label: 'Statistics' },
     ]
 
