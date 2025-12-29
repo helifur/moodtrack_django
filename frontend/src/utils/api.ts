@@ -38,9 +38,16 @@ export const apiRequest = async (
     options: RequestInit = {}
 ): Promise<Response> => {
     const token = getAccessToken()
-    const headers: HeadersInit = {
-        'Content-Type': 'application/json',
-        ...options.headers,
+    const isFormData = options.body instanceof FormData
+
+    const headers: Record<string, string> = {
+        ...(options.headers as Record<string, string>),
+    }
+
+    // Only set Content-Type for non-FormData requests
+    // FormData needs to set Content-Type automatically with boundary
+    if (!isFormData && !headers['Content-Type']) {
+        headers['Content-Type'] = 'application/json'
     }
 
     if (token) {
@@ -59,10 +66,13 @@ export const apiRequest = async (
             // Retry the original request with new token
             const newToken = getAccessToken()
             if (newToken) {
-                headers['Authorization'] = `Bearer ${newToken}`
+                const retryHeaders: Record<string, string> = {
+                    ...headers,
+                    'Authorization': `Bearer ${newToken}`
+                }
                 return fetch(`${API_BASE_URL}${endpoint}`, {
                     ...options,
-                    headers,
+                    headers: retryHeaders,
                 })
             }
         }
@@ -79,11 +89,8 @@ export const refreshAccessToken = async (): Promise<boolean> => {
     }
 
     try {
-        const response = await fetch(`${API_BASE_URL}/token/refresh/`, {
+        const response = await apiRequest('/users/token/refresh/', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
             body: JSON.stringify({ refresh: refreshToken }),
         })
 
@@ -116,11 +123,35 @@ export const updateProfile = async (data: {
     last_name?: string
     email?: string
     bio?: string
-    avatar?: string | null
+    avatar?: File | null
 }): Promise<any> => {
+    const formData = new FormData()
+
+    // Add text fields
+    if (data.first_name !== undefined) {
+        formData.append('first_name', data.first_name)
+    }
+    if (data.last_name !== undefined) {
+        formData.append('last_name', data.last_name)
+    }
+    if (data.email !== undefined) {
+        formData.append('email', data.email)
+    }
+    if (data.bio !== undefined) {
+        formData.append('bio', data.bio)
+    }
+
+    // Add file if provided
+    if (data.avatar instanceof File) {
+        formData.append('avatar', data.avatar)
+    } else if (data.avatar === null) {
+        // To delete avatar, send empty string
+        formData.append('avatar', '')
+    }
+
     const response = await apiRequest('/users/profile/me/', {
         method: 'PATCH',
-        body: JSON.stringify(data),
+        body: formData,
     })
 
     if (!response.ok) {
@@ -136,11 +167,8 @@ export const login = async (
     username: string,
     password: string
 ): Promise<LoginResponse> => {
-    const response = await fetch(`${API_BASE_URL}/users/login/`, {
+    const response = await apiRequest('/users/login/', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
         body: JSON.stringify({ username, password }),
     })
 
@@ -160,11 +188,8 @@ export const register = async (data: {
     first_name?: string
     last_name?: string
 }): Promise<RegisterResponse> => {
-    const response = await fetch(`${API_BASE_URL}/users/register/`, {
+    const response = await apiRequest('/users/register/', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
         body: JSON.stringify(data),
     })
 

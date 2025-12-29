@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../contexts/AuthContext'
+import Toast from '../components/Toast'
 import './ProfilePage.css'
 import './LoginPage.css'
 
@@ -8,6 +9,7 @@ interface ProfileFormData {
     last_name: string
     email: string
     bio: string
+    avatar?: File | null
 }
 
 interface ProfileErrors {
@@ -21,6 +23,10 @@ const ProfilePage = () => {
     const [isEditing, setIsEditing] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
     const [errors, setErrors] = useState<ProfileErrors>({})
+    const [avatarPreview, setAvatarPreview] = useState<string | null>(null)
+    const [avatarFile, setAvatarFile] = useState<File | null>(null)
+    const [avatarRemoved, setAvatarRemoved] = useState(false)
+    const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null)
     const [formData, setFormData] = useState<ProfileFormData>({
         first_name: user?.first_name || '',
         last_name: user?.last_name || '',
@@ -39,6 +45,9 @@ const ProfilePage = () => {
                 email: user.email || '',
                 bio: user.bio || '',
             })
+            setAvatarPreview(null)
+            setAvatarFile(null)
+            setAvatarRemoved(false)
         }
     }, [user, isEditing])
 
@@ -50,6 +59,9 @@ const ProfilePage = () => {
             email: user?.email || '',
             bio: user?.bio || '',
         })
+        setAvatarPreview(null)
+        setAvatarFile(null)
+        setAvatarRemoved(false)
         setErrors({})
     }
 
@@ -62,6 +74,62 @@ const ProfilePage = () => {
             email: user?.email || '',
             bio: user?.bio || '',
         })
+        setAvatarPreview(null)
+        setAvatarFile(null)
+        setAvatarRemoved(false)
+    }
+
+    const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        if (file) {
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                setErrors((prev) => ({
+                    ...prev,
+                    avatar: ['Please select an image file'],
+                }))
+                return
+            }
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                setErrors((prev) => ({
+                    ...prev,
+                    avatar: ['Image size should be less than 5MB'],
+                }))
+                return
+            }
+            setAvatarFile(file)
+            setAvatarRemoved(false) // Reset removed flag when new file is selected
+            // Create preview
+            const reader = new FileReader()
+            reader.onloadend = () => {
+                setAvatarPreview(reader.result as string)
+            }
+            reader.readAsDataURL(file)
+            // Clear error
+            if (errors.avatar) {
+                setErrors((prev) => {
+                    const newErrors = { ...prev }
+                    delete newErrors.avatar
+                    return newErrors
+                })
+            }
+        }
+    }
+
+    const handleRemoveAvatar = () => {
+        setAvatarFile(null)
+        setAvatarPreview(null)
+        setAvatarRemoved(true) // Mark avatar as removed
+        setFormData((prev) => ({
+            ...prev,
+            avatar: null
+        }))
+        // Clear file input
+        const fileInput = document.getElementById('avatar') as HTMLInputElement
+        if (fileInput) {
+            fileInput.value = ''
+        }
     }
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -86,17 +154,24 @@ const ProfilePage = () => {
         setErrors({})
 
         try {
-            await updateUser(formData)
+            await updateUser({
+                ...formData,
+                avatar: avatarRemoved ? null : avatarFile,
+            })
             setIsEditing(false)
-            // Show success message
-            alert('Profile updated successfully!')
+            setAvatarPreview(null)
+            setAvatarFile(null)
+            setAvatarRemoved(false)
+            setToast({ message: 'Profile updated successfully!', type: 'success' })
         } catch (error: any) {
             if (error && typeof error === 'object') {
                 setErrors(error)
+                setToast({ message: 'Failed to update profile. Please check the errors.', type: 'error' })
             } else {
                 setErrors({
                     non_field_errors: ['An error occurred. Please try again.'],
                 })
+                setToast({ message: 'An error occurred. Please try again.', type: 'error' })
             }
         } finally {
             setIsLoading(false)
@@ -129,7 +204,10 @@ const ProfilePage = () => {
                         <div className="profile-user-info">
                             <div className="profile-avatar">
                                 {userData?.avatar ? (
-                                    <img src={userData.avatar} alt={userData.first_name + userData.last_name || 'User'} />
+                                    <img
+                                        src={userData.avatar}
+                                        alt={userData.first_name + userData.last_name || 'User'}
+                                    />
                                 ) : (
                                     <span className="profile-avatar-fallback">
                                         {userData?.first_name?.[0]?.toUpperCase() || 'U'}
@@ -163,6 +241,75 @@ const ProfilePage = () => {
                                     {getErrorMessage('non_field_errors')}
                                 </div>
                             )}
+
+                            {/* Avatar Upload */}
+                            <div className="form-group avatar-upload-group">
+                                <label htmlFor="avatar" className="avatar-upload-label">Profile Picture</label>
+                                <div className="avatar-upload-container">
+                                    <div className="avatar-preview-section">
+                                        <div className="avatar-preview-wrapper">
+                                            {avatarPreview ? (
+                                                <img src={avatarPreview} alt="Avatar preview" className="avatar-preview" />
+                                            ) : avatarRemoved ? (
+                                                <div className="avatar-preview-placeholder">
+                                                    {userData?.first_name?.[0]?.toUpperCase() || 'U'}
+                                                    {userData?.last_name?.[0]?.toUpperCase() || 'U'}
+                                                </div>
+                                            ) : userData?.avatar ? (
+                                                <img
+                                                    src={userData.avatar}
+                                                    alt="Current avatar"
+                                                    className="avatar-preview"
+                                                />
+                                            ) : (
+                                                <div className="avatar-preview-placeholder">
+                                                    {userData?.first_name?.[0]?.toUpperCase() || 'U'}
+                                                    {userData?.last_name?.[0]?.toUpperCase() || 'U'}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                    <div className="avatar-upload-controls">
+                                        <div className="avatar-upload-buttons">
+                                            <label htmlFor="avatar" className="avatar-upload-button">
+                                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M8 11L8 5M5 8L8 5L11 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                    <path d="M3 13L13 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                                                </svg>
+                                                Choose File
+                                            </label>
+                                            <input
+                                                type="file"
+                                                id="avatar"
+                                                name="avatar"
+                                                accept="image/*"
+                                                onChange={handleAvatarChange}
+                                                className="avatar-input"
+                                            />
+                                            {(avatarPreview || (userData?.avatar && !avatarRemoved)) && (
+                                                <button
+                                                    type="button"
+                                                    onClick={handleRemoveAvatar}
+                                                    className="avatar-remove-button"
+                                                >
+                                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                    </svg>
+                                                    Remove
+                                                </button>
+                                            )}
+                                        </div>
+                                        <p className="avatar-upload-hint">
+                                            JPG, PNG or GIF. Max size 5MB
+                                        </p>
+                                    </div>
+                                </div>
+                                {errors.avatar && (
+                                    <span className="field-error">
+                                        {getErrorMessage('avatar')}
+                                    </span>
+                                )}
+                            </div>
 
                             <div className="form-row">
                                 <div className="form-group">
@@ -310,6 +457,15 @@ const ProfilePage = () => {
                     </button>
                 </section>
             </div>
+
+            {/* Toast Notification */}
+            {toast && (
+                <Toast
+                    message={toast.message}
+                    type={toast.type}
+                    onClose={() => setToast(null)}
+                />
+            )}
         </div>
     )
 }

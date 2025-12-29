@@ -37,7 +37,7 @@ interface UpdateUserData {
     last_name?: string
     email?: string
     bio?: string
-    avatar?: string | null
+    avatar?: File | null
 }
 
 interface RegisterData {
