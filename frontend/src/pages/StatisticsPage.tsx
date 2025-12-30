@@ -15,11 +15,11 @@ const MOOD_COLORS: Record<string, string> = {
 }
 
 const MOOD_LABELS: Record<string, string> = {
-    happy: 'Happy',
-    calm: 'Calm',
-    sad: 'Sad',
-    angry: 'Angry',
-    tired: 'Tired',
+    happy: 'Счастливый',
+    calm: 'Спокойный',
+    sad: 'Грустный',
+    angry: 'Злой',
+    tired: 'Усталый',
 }
 
 const StatisticsPage = () => {
@@ -170,9 +170,9 @@ const StatisticsPage = () => {
     return (
         <div className="statistics-page">
             <div className="statistics-header">
-                <h1 className="statistics-title">Insights & Analytics</h1>
+                <h1 className="statistics-title">Аналитика и статистика</h1>
                 <p className="statistics-subtitle">
-                    Track your emotional patterns and gain insights into your wellbeing
+                    Отслеживайте свои эмоциональные паттерны и получайте информацию о вашем самочувствии
                 </p>
             </div>
 
@@ -181,7 +181,7 @@ const StatisticsPage = () => {
                 <section className="card">
                     <div className="date-range-selector">
                         <label htmlFor="date-range" className="date-range-label">
-                            Date Range
+                            Период
                         </label>
                         <select
                             id="date-range"
@@ -189,22 +189,22 @@ const StatisticsPage = () => {
                             onChange={(e) => setDateRange(e.target.value as DateRange)}
                             className="date-range-select"
                         >
-                            <option value="week">Last Week</option>
-                            <option value="month">Last Month</option>
-                            <option value="year">Last Year</option>
+                            <option value="week">Последняя неделя</option>
+                            <option value="month">Последний месяц</option>
+                            <option value="year">Последний год</option>
                         </select>
                     </div>
                 </section>
 
                 {/* Mood Over Time Chart */}
                 <section className="card">
-                    <h2 className="card-title">Mood Over Time</h2>
+                    <h2 className="card-title">Настроение за все время</h2>
                     {isLoading ? (
-                        <div className="chart-loading">Loading chart data...</div>
+                        <div className="chart-loading">Загрузка данных графика...</div>
                     ) : chartData.length === 0 ? (
                         <div className="chart-empty">
                             <span className="chart-empty-icon">📊</span>
-                            <p>No data available for the selected period</p>
+                            <p>Нет данных за выбранный период</p>
                         </div>
                     ) : (
                         <div className="chart-container">
@@ -212,13 +212,13 @@ const StatisticsPage = () => {
                                 <div className="chart-header-info">
                                     <div className="chart-stats">
                                         <div className="chart-stat-item">
-                                            <span className="chart-stat-label">Average</span>
+                                            <span className="chart-stat-label">Среднее</span>
                                             <span className="chart-stat-value">
                                                 {(chartData.reduce((sum, p) => sum + p.avgIntensity, 0) / chartData.length).toFixed(1)}
                                             </span>
                                         </div>
                                         <div className="chart-stat-item">
-                                            <span className="chart-stat-label">Entries</span>
+                                            <span className="chart-stat-label">Записей</span>
                                             <span className="chart-stat-value">{chartData.length}</span>
                                         </div>
                                     </div>
@@ -356,7 +356,7 @@ const StatisticsPage = () => {
                                                                 fontWeight="700"
                                                                 textAnchor="middle"
                                                             >
-                                                                {new Date(point.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                                                {new Date(point.date).toLocaleDateString('ru-RU', { month: 'short', day: 'numeric' })}
                                                             </text>
                                                             <text
                                                                 x={pointX}
@@ -365,11 +365,11 @@ const StatisticsPage = () => {
                                                                 fontSize="11"
                                                                 textAnchor="middle"
                                                             >
-                                                                Intensity: {point.avgIntensity.toFixed(1)}/10 • {point.count} {point.count === 1 ? 'entry' : 'entries'}
+                                                                Интенсивность: {point.avgIntensity.toFixed(1)}/10 • {point.count} {point.count === 1 ? 'запись' : point.count < 5 ? 'записи' : 'записей'}
                                                             </text>
                                                         </g>
                                                     )}
-                                                    <title>{`Date: ${new Date(point.date).toLocaleDateString()}\nIntensity: ${point.avgIntensity.toFixed(1)}/10\nEntries: ${point.count}`}</title>
+                                                    <title>{`Дата: ${new Date(point.date).toLocaleDateString('ru-RU')}\nИнтенсивность: ${point.avgIntensity.toFixed(1)}/10\nЗаписей: ${point.count}`}</title>
                                                 </g>
                                             )
                                         })}
@@ -402,7 +402,7 @@ const StatisticsPage = () => {
                                                         textAnchor="middle"
                                                         className="chart-date-label"
                                                     >
-                                                        {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                                        {date.toLocaleDateString('ru-RU', { month: 'short', day: 'numeric' })}
                                                     </text>
                                                 )
                                             }
@@ -417,13 +417,13 @@ const StatisticsPage = () => {
 
                 {/* Emotion Distribution Chart */}
                 <section className="card">
-                    <h2 className="card-title">Emotion Distribution</h2>
+                    <h2 className="card-title">Распределение эмоций</h2>
                     {isLoading ? (
-                        <div className="chart-loading">Loading chart data...</div>
+                        <div className="chart-loading">Загрузка данных графика...</div>
                     ) : emotionDistribution.length === 0 ? (
                         <div className="chart-empty">
                             <span className="chart-empty-icon">🥧</span>
-                            <p>No data available for the selected period</p>
+                            <p>Нет данных за выбранный период</p>
                         </div>
                     ) : (
                         <div className="distribution-chart">
@@ -499,7 +499,7 @@ const StatisticsPage = () => {
                                         {/* Center circle for donut effect */}
                                         <circle cx="120" cy="120" r="50" fill="white" />
                                         <text x="120" y="115" fill="var(--color-text-primary)" fontSize="18" fontWeight="700" textAnchor="middle">
-                                            Total
+                                            Всего
                                         </text>
                                         <text x="120" y="135" fill="var(--color-text-secondary)" fontSize="24" fontWeight="800" textAnchor="middle">
                                             {filteredEntries.length}
@@ -508,7 +508,7 @@ const StatisticsPage = () => {
                                 </div>
                             </div>
                             <div className="distribution-legend">
-                                <h3 className="legend-title">Breakdown</h3>
+                                <h3 className="legend-title">Детализация</h3>
                                 {emotionDistribution.map((item) => (
                                     <div key={item.mood} className="legend-item">
                                         <div className="legend-left">
@@ -544,33 +544,33 @@ const StatisticsPage = () => {
 
                 {/* Psychotype / Emotional Pattern */}
                 <section className="card">
-                    <h2 className="card-title">Emotional Insights</h2>
+                    <h2 className="card-title">Эмоциальное состояние</h2>
                     <div className="insight-box">
-                        <h3 className="insight-title">Your Emotional Profile</h3>
+                        <h3 className="insight-title">Ваш эмоциональный профиль</h3>
                         {isLoading ? (
-                            <p className="insight-text">Loading insights...</p>
+                            <p className="insight-text">Загрузка инсайтов...</p>
                         ) : insights.totalEntries === 0 ? (
                             <p className="insight-text">
-                                Start tracking your mood to see personalized insights here.
+                                Начните отслеживать своё настроение, чтобы увидеть персонализированные инсайты здесь.
                             </p>
                         ) : (
                             <>
                                 <p className="insight-text">
-                                    Based on your {insights.totalEntries} mood {insights.totalEntries === 1 ? 'entry' : 'entries'}
+                                    На основе ваших {insights.totalEntries} {insights.totalEntries === 1 ? 'записи' : insights.totalEntries < 5 ? 'записей' : 'записей'} о настроении
                                     {insights.mostCommon && (
-                                        <>, your most common mood is <strong>{MOOD_LABELS[insights.mostCommon]}</strong></>
+                                        <>, ваше наиболее частое настроение — <strong>{MOOD_LABELS[insights.mostCommon]}</strong></>
                                     )}
                                     {insights.avgIntensity > 0 && (
-                                        <> with an average intensity of <strong>{insights.avgIntensity.toFixed(1)}/10</strong></>
+                                        <> со средней интенсивностью <strong>{insights.avgIntensity.toFixed(1)}/10</strong></>
                                     )}.
                                 </p>
                                 {insights.mostCommon && (
                                     <p className="insight-text">
-                                        {insights.mostCommon === 'happy' && 'You tend to experience positive emotions, which is great for your wellbeing!'}
-                                        {insights.mostCommon === 'calm' && 'You maintain a stable emotional baseline, showing good emotional regulation.'}
-                                        {insights.mostCommon === 'sad' && 'You\'ve been experiencing some difficult emotions. Consider talking to someone or practicing self-care.'}
-                                        {insights.mostCommon === 'angry' && 'You\'ve been experiencing frustration. Try relaxation techniques or physical activity to help manage stress.'}
-                                        {insights.mostCommon === 'tired' && 'You\'ve been feeling tired. Make sure to get enough rest and maintain a healthy sleep schedule.'}
+                                        {insights.mostCommon === 'happy' && 'Вы склонны испытывать положительные эмоции, что отлично для вашего самочувствия!'}
+                                        {insights.mostCommon === 'calm' && 'Вы поддерживаете стабильный эмоциональный фон, демонстрируя хорошую эмоциональную регуляцию.'}
+                                        {insights.mostCommon === 'sad' && 'Вы испытываете сложные эмоции. Рассмотрите возможность поговорить с кем-то или практиковать самопомощь.'}
+                                        {insights.mostCommon === 'angry' && 'Вы испытываете фрустрацию. Попробуйте техники релаксации или физическую активность, чтобы помочь справиться со стрессом.'}
+                                        {insights.mostCommon === 'tired' && 'Вы чувствуете усталость. Убедитесь, что вы достаточно отдыхаете и поддерживаете здоровый режим сна.'}
                                     </p>
                                 )}
                             </>

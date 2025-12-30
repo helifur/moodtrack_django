@@ -59,7 +59,7 @@ const RegisterPage = () => {
                 setErrors(error)
             } else {
                 setErrors({
-                    non_field_errors: ['An error occurred. Please try again.'],
+                    non_field_errors: ['Произошла ошибка. Пожалуйста, попробуйте снова.'],
                 })
             }
             setIsLoading(false)
@@ -78,9 +78,9 @@ const RegisterPage = () => {
         <div className="register-page">
             <div className="register-container">
                 <div className="register-header">
-                    <h1 className="register-title">Create Account</h1>
+                    <h1 className="register-title">Создать аккаунт</h1>
                     <p className="register-subtitle">
-                        Sign up to start tracking your mood
+                        Зарегистрируйтесь, чтобы начать отслеживать своё настроение
                     </p>
                 </div>
 
@@ -93,7 +93,7 @@ const RegisterPage = () => {
 
                     <div className="form-row">
                         <div className="form-group">
-                            <label htmlFor="first_name">First Name</label>
+                            <label htmlFor="first_name">Имя</label>
                             <input
                                 type="text"
                                 id="first_name"
@@ -110,7 +110,7 @@ const RegisterPage = () => {
                         </div>
 
                         <div className="form-group">
-                            <label htmlFor="last_name">Last Name</label>
+                            <label htmlFor="last_name">Фамилия</label>
                             <input
                                 type="text"
                                 id="last_name"
@@ -128,7 +128,7 @@ const RegisterPage = () => {
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="username">Username *</label>
+                        <label htmlFor="username">Имя пользователя *</label>
                         <input
                             type="text"
                             id="username"
@@ -146,7 +146,7 @@ const RegisterPage = () => {
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="email">Email *</label>
+                        <label htmlFor="email">Электронная почта *</label>
                         <input
                             type="email"
                             id="email"
@@ -164,7 +164,7 @@ const RegisterPage = () => {
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="password">Password *</label>
+                        <label htmlFor="password">Пароль *</label>
                         <input
                             type="password"
                             id="password"
@@ -182,7 +182,7 @@ const RegisterPage = () => {
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="password_repeat">Confirm Password *</label>
+                        <label htmlFor="password_repeat">Подтвердите пароль *</label>
                         <input
                             type="password"
                             id="password_repeat"
@@ -204,15 +204,15 @@ const RegisterPage = () => {
                         className="register-button"
                         disabled={isLoading}
                     >
-                        {isLoading ? 'Creating Account...' : 'Create Account'}
+                        {isLoading ? 'Создание аккаунта...' : 'Создать аккаунт'}
                     </button>
                 </form>
 
                 <div className="register-footer">
                     <p>
-                        Already have an account?{' '}
+                        Уже есть аккаунт?{' '}
                         <Link to="/login" className="login-link">
-                            Sign in
+                            Войти
                         </Link>
                     </p>
                 </div>

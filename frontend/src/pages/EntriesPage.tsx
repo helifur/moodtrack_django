@@ -14,11 +14,11 @@ const MOOD_EMOJIS: Record<string, string> = {
 }
 
 const MOOD_LABELS: Record<string, string> = {
-    happy: 'Happy',
-    calm: 'Calm',
-    sad: 'Sad',
-    angry: 'Angry',
-    tired: 'Tired',
+    happy: 'Счастливый',
+    calm: 'Спокойный',
+    sad: 'Грустный',
+    angry: 'Злой',
+    tired: 'Усталый',
 }
 
 const EntriesPage = () => {
@@ -42,10 +42,10 @@ const EntriesPage = () => {
                 setEntries(data)
             } else {
                 setEntries([])
-                setToast({ message: 'Invalid data format received', type: 'error' })
+                setToast({ message: 'Получен неверный формат данных', type: 'error' })
             }
         } catch (error: any) {
-            const errorMessage = error?.message || 'Failed to load mood entries'
+            const errorMessage = error?.message || 'Не удалось загрузить записи о настроении'
             setToast({ message: errorMessage, type: 'error' })
             setEntries([])
         } finally {
@@ -54,16 +54,16 @@ const EntriesPage = () => {
     }
 
     const handleDelete = async (id: number) => {
-        if (!window.confirm('Are you sure you want to delete this entry?')) {
+        if (!window.confirm('Вы уверены, что хотите удалить эту запись?')) {
             return
         }
 
         try {
             await deleteMoodEntry(id)
             setEntries(entries.filter(entry => entry.id !== id))
-            setToast({ message: 'Entry deleted successfully', type: 'success' })
+            setToast({ message: 'Запись успешно удалена', type: 'success' })
         } catch (error: any) {
-            const errorMessage = error?.message || 'Failed to delete entry'
+            const errorMessage = error?.message || 'Не удалось удалить запись'
             setToast({ message: errorMessage, type: 'error' })
         }
     }
@@ -75,11 +75,11 @@ const EntriesPage = () => {
         yesterday.setDate(yesterday.getDate() - 1)
 
         if (date.toDateString() === today.toDateString()) {
-            return 'Today'
+            return 'Сегодня'
         } else if (date.toDateString() === yesterday.toDateString()) {
-            return 'Yesterday'
+            return 'Вчера'
         } else {
-            return date.toLocaleDateString('en-US', {
+            return date.toLocaleDateString('ru-RU', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric'
@@ -91,10 +91,10 @@ const EntriesPage = () => {
         return (
             <div className="entries-page">
                 <div className="entries-header">
-                    <h1 className="entries-title">My Mood Entries</h1>
+                    <h1 className="entries-title">Мои записи настроения</h1>
                 </div>
                 <div className="auth-message">
-                    <p>Please log in to view your mood entries.</p>
+                    <p>Пожалуйста, войдите, чтобы просмотреть записи о настроении.</p>
                 </div>
             </div>
         )
@@ -103,21 +103,21 @@ const EntriesPage = () => {
     return (
         <div className="entries-page">
             <div className="entries-header">
-                <h1 className="entries-title">My Mood Entries</h1>
+                <h1 className="entries-title">Мои записи настроения</h1>
                 <p className="entries-subtitle">
-                    View and manage your mood history
+                    Просматривайте и управляйте историей вашего настроения
                 </p>
             </div>
 
             {isLoading ? (
                 <div className="entries-loading">
-                    <p>Loading entries...</p>
+                    <p>Загрузка записей...</p>
                 </div>
             ) : entries.length === 0 ? (
                 <div className="entries-empty">
                     <div className="entries-empty-icon">📝</div>
-                    <h2>No entries yet</h2>
-                    <p>Start tracking your mood to see your entries here.</p>
+                    <h2>Записей пока нет</h2>
+                    <p>Начните отслеживать своё настроение, чтобы увидеть записи здесь.</p>
                 </div>
             ) : (
                 <div className="entries-list">
@@ -144,7 +144,7 @@ const EntriesPage = () => {
                             </div>
                             <div className="entry-content">
                                 <div className="entry-intensity">
-                                    <span className="entry-intensity-label">Intensity:</span>
+                                    <span className="entry-intensity-label">Интенсивность:</span>
                                     <div className="entry-intensity-bar">
                                         <div
                                             className="entry-intensity-fill"

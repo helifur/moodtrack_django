@@ -1,4 +1,3 @@
-// const API_BASE_URL = 'https://kjl0rx0t-8000.euw.devtunnels.ms/api/v1'
 const API_BASE_URL = 'http://localhost:8000/api/v1'
 
 export interface LoginResponse {

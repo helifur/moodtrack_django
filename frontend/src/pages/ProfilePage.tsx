@@ -82,22 +82,6 @@ const ProfilePage = () => {
     const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0]
         if (file) {
-            // Validate file type
-            if (!file.type.startsWith('image/')) {
-                setErrors((prev) => ({
-                    ...prev,
-                    avatar: ['Please select an image file'],
-                }))
-                return
-            }
-            // Validate file size (max 5MB)
-            if (file.size > 5 * 1024 * 1024) {
-                setErrors((prev) => ({
-                    ...prev,
-                    avatar: ['Image size should be less than 5MB'],
-                }))
-                return
-            }
             setAvatarFile(file)
             setAvatarRemoved(false) // Reset removed flag when new file is selected
             // Create preview
@@ -106,14 +90,12 @@ const ProfilePage = () => {
                 setAvatarPreview(reader.result as string)
             }
             reader.readAsDataURL(file)
-            // Clear error
-            if (errors.avatar) {
-                setErrors((prev) => {
-                    const newErrors = { ...prev }
-                    delete newErrors.avatar
-                    return newErrors
-                })
-            }
+            // Clear any previous errors
+            setErrors((prev) => {
+                const newErrors = { ...prev }
+                delete newErrors.avatar
+                return newErrors
+            })
         }
     }
 
@@ -162,16 +144,16 @@ const ProfilePage = () => {
             setAvatarPreview(null)
             setAvatarFile(null)
             setAvatarRemoved(false)
-            setToast({ message: 'Profile updated successfully!', type: 'success' })
+            setToast({ message: 'Профиль успешно обновлён!', type: 'success' })
         } catch (error: any) {
             if (error && typeof error === 'object') {
                 setErrors(error)
-                setToast({ message: 'Failed to update profile. Please check the errors.', type: 'error' })
+                setToast({ message: 'Не удалось обновить профиль. Проверьте ошибки.', type: 'error' })
             } else {
                 setErrors({
-                    non_field_errors: ['An error occurred. Please try again.'],
+                    non_field_errors: ['Произошла ошибка. Пожалуйста, попробуйте снова.'],
                 })
-                setToast({ message: 'An error occurred. Please try again.', type: 'error' })
+                setToast({ message: 'Произошла ошибка. Пожалуйста, попробуйте снова.', type: 'error' })
             }
         } finally {
             setIsLoading(false)
@@ -193,8 +175,8 @@ const ProfilePage = () => {
     return (
         <div className="profile-page">
             <div className="profile-header">
-                <h1 className="profile-title">Profile</h1>
-                <p className="profile-subtitle">Manage your account and preferences</p>
+                <h1 className="profile-title">Профиль</h1>
+                <p className="profile-subtitle">Управление аккаунтом и настройками</p>
             </div>
 
             <div className="profile-content">
@@ -203,9 +185,9 @@ const ProfilePage = () => {
                     {!isEditing ? (
                         <div className="profile-user-info">
                             <div className="profile-avatar">
-                                {userData?.avatar ? (
+                                {userData?.avatar_url ? (
                                     <img
-                                        src={userData.avatar}
+                                        src={userData.avatar_url}
                                         alt={userData.first_name + userData.last_name || 'User'}
                                     />
                                 ) : (
@@ -220,7 +202,7 @@ const ProfilePage = () => {
                                     {userData?.first_name || 'User'} {userData?.last_name || 'User'}
                                 </h2>
                                 <p className="profile-bio">
-                                    {userData?.bio || "No bio set"}
+                                    {userData?.bio || "Биография не указана"}
                                 </p>
                                 {userData?.email && (
                                     <p className="profile-email">{userData.email}</p>
@@ -231,7 +213,7 @@ const ProfilePage = () => {
                                 className="profile-edit-button"
                                 type="button"
                             >
-                                Edit Profile
+                                Редактировать профиль
                             </button>
                         </div>
                     ) : (
@@ -244,7 +226,7 @@ const ProfilePage = () => {
 
                             {/* Avatar Upload */}
                             <div className="form-group avatar-upload-group">
-                                <label htmlFor="avatar" className="avatar-upload-label">Profile Picture</label>
+                                <label htmlFor="avatar" className="avatar-upload-label">Фото профиля</label>
                                 <div className="avatar-upload-container">
                                     <div className="avatar-preview-section">
                                         <div className="avatar-preview-wrapper">
@@ -255,9 +237,9 @@ const ProfilePage = () => {
                                                     {userData?.first_name?.[0]?.toUpperCase() || 'U'}
                                                     {userData?.last_name?.[0]?.toUpperCase() || 'U'}
                                                 </div>
-                                            ) : userData?.avatar ? (
+                                            ) : userData?.avatar_url ? (
                                                 <img
-                                                    src={userData.avatar}
+                                                    src={userData.avatar_url}
                                                     alt="Current avatar"
                                                     className="avatar-preview"
                                                 />
@@ -276,7 +258,7 @@ const ProfilePage = () => {
                                                     <path d="M8 11L8 5M5 8L8 5L11 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                                     <path d="M3 13L13 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                                                 </svg>
-                                                Choose File
+                                                Выбрать файл
                                             </label>
                                             <input
                                                 type="file"
@@ -286,7 +268,7 @@ const ProfilePage = () => {
                                                 onChange={handleAvatarChange}
                                                 className="avatar-input"
                                             />
-                                            {(avatarPreview || (userData?.avatar && !avatarRemoved)) && (
+                                            {(avatarPreview || (userData?.avatar_url && !avatarRemoved)) && (
                                                 <button
                                                     type="button"
                                                     onClick={handleRemoveAvatar}
@@ -295,12 +277,12 @@ const ProfilePage = () => {
                                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                         <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                                     </svg>
-                                                    Remove
+                                                    Удалить
                                                 </button>
                                             )}
                                         </div>
                                         <p className="avatar-upload-hint">
-                                            JPG, PNG or GIF. Max size 5MB
+                                            JPG, PNG или GIF. Максимальный размер 5МБ
                                         </p>
                                     </div>
                                 </div>
@@ -313,7 +295,7 @@ const ProfilePage = () => {
 
                             <div className="form-row">
                                 <div className="form-group">
-                                    <label htmlFor="first_name">First Name</label>
+                                    <label htmlFor="first_name">Имя</label>
                                     <input
                                         type="text"
                                         id="first_name"
@@ -330,7 +312,7 @@ const ProfilePage = () => {
                                 </div>
 
                                 <div className="form-group">
-                                    <label htmlFor="last_name">Last Name</label>
+                                    <label htmlFor="last_name">Фамилия</label>
                                     <input
                                         type="text"
                                         id="last_name"
@@ -348,7 +330,7 @@ const ProfilePage = () => {
                             </div>
 
                             <div className="form-group">
-                                <label htmlFor="email">Email *</label>
+                                <label htmlFor="email">Электронная почта *</label>
                                 <input
                                     type="email"
                                     id="email"
@@ -366,7 +348,7 @@ const ProfilePage = () => {
                             </div>
 
                             <div className="form-group">
-                                <label htmlFor="bio">Bio</label>
+                                <label htmlFor="bio">Биография</label>
                                 <textarea
                                     id="bio"
                                     name="bio"
@@ -374,7 +356,7 @@ const ProfilePage = () => {
                                     onChange={handleChange}
                                     rows={4}
                                     className={`notes-textarea ${errors.bio ? 'error' : ''}`}
-                                    placeholder="Tell us about yourself..."
+                                    placeholder="Расскажите о себе..."
                                 />
                                 {errors.bio && (
                                     <span className="field-error">
@@ -390,14 +372,14 @@ const ProfilePage = () => {
                                     className="profile-cancel-button"
                                     disabled={isLoading}
                                 >
-                                    Cancel
+                                    Отмена
                                 </button>
                                 <button
                                     type="submit"
                                     className="profile-save-button"
                                     disabled={isLoading}
                                 >
-                                    {isLoading ? 'Saving...' : 'Save Changes'}
+                                    {isLoading ? 'Сохранение...' : 'Сохранить изменения'}
                                 </button>
                             </div>
                         </form>
@@ -406,13 +388,13 @@ const ProfilePage = () => {
 
                 {/* App Preferences */}
                 <section className="card">
-                    <h2 className="card-title">App Preferences</h2>
+                    <h2 className="card-title">Настройки приложения</h2>
                     <div className="preferences-list">
                         {/* Dark Mode Toggle */}
                         <div className="preference-item">
                             <div className="preference-info">
-                                <h3 className="preference-label">Dark Mode</h3>
-                                <p className="preference-description">Switch to dark theme</p>
+                                <h3 className="preference-label">Тёмный режим</h3>
+                                <p className="preference-description">Переключить на тёмную тему</p>
                             </div>
                             <label className="toggle-switch">
                                 <input
@@ -436,7 +418,7 @@ const ProfilePage = () => {
                         className="logout-button"
                         type="button"
                     >
-                        Logout
+                        Выйти
                     </button>
                 </section>
             </div>

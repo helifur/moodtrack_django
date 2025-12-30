@@ -7,11 +7,11 @@ import './MainPage.css'
 
 // Mood options with emojis
 const MOODS = [
-    { id: 'happy', emoji: '😊', label: 'Happy' },
-    { id: 'calm', emoji: '😐', label: 'Calm' },
-    { id: 'sad', emoji: '😔', label: 'Sad' },
-    { id: 'angry', emoji: '😡', label: 'Angry' },
-    { id: 'tired', emoji: '😴', label: 'Tired' },
+    { id: 'happy', emoji: '😊', label: 'Счастливый' },
+    { id: 'calm', emoji: '😐', label: 'Спокойный' },
+    { id: 'sad', emoji: '😔', label: 'Грустный' },
+    { id: 'angry', emoji: '😡', label: 'Злой' },
+    { id: 'tired', emoji: '😴', label: 'Усталый' },
 ] as const
 
 type MoodId = (typeof MOODS)[number]['id']
@@ -36,14 +36,14 @@ const MainPage = () => {
             }
 
             await createMoodEntry(data)
-            setToast({ message: 'Mood saved successfully!', type: 'success' })
+            setToast({ message: 'Настроение успешно сохранено!', type: 'success' })
 
             // Reset form after save
             setSelectedMood(null)
             setIntensity(5)
             setNotes('')
         } catch (error: any) {
-            const errorMessage = error?.detail || error?.message || 'Failed to save mood entry'
+            const errorMessage = error?.detail || error?.message || 'Не удалось сохранить запись о настроении'
             setToast({ message: errorMessage, type: 'error' })
         } finally {
             setIsLoading(false)
@@ -53,16 +53,16 @@ const MainPage = () => {
     return (
         <div className="main-page">
             <div className="main-page-header">
-                <h1 className="main-page-title">How are you feeling today?</h1>
+                <h1 className="main-page-title">Как вы себя чувствуете сегодня?</h1>
                 <p className="main-page-subtitle">
-                    Take a moment to reflect on your emotional state
+                    Потратьте минуту, чтобы оценить своё эмоциональное состояние
                 </p>
             </div>
 
             <div className="main-page-content">
                 {/* Mood Selection */}
                 <section className="card">
-                    <h2 className="card-title">Select your mood</h2>
+                    <h2 className="card-title">Выберите ваше настроение</h2>
                     <div className="mood-grid">
                         {MOODS.map((mood) => {
                             const isSelected = selectedMood === mood.id
@@ -85,7 +85,7 @@ const MainPage = () => {
                 {selectedMood && (
                     <section className="card">
                         <div className="intensity-header">
-                            <h2 className="card-title">Mood Intensity</h2>
+                            <h2 className="card-title">Интенсивность настроения</h2>
                             <span className="intensity-value">{intensity}</span>
                         </div>
                         <div className="slider-container">
@@ -98,8 +98,8 @@ const MainPage = () => {
                                 className="slider"
                             />
                             <div className="slider-labels">
-                                <span>Low</span>
-                                <span>High</span>
+                                <span>Низкая</span>
+                                <span>Высокая</span>
                             </div>
                         </div>
                     </section>
@@ -108,11 +108,11 @@ const MainPage = () => {
                 {/* Notes Input */}
                 {selectedMood && (
                     <section className="card">
-                        <h2 className="card-title">Notes about today (optional)</h2>
+                        <h2 className="card-title">Заметки о сегодняшнем дне (необязательно)</h2>
                         <textarea
                             value={notes}
                             onChange={(e) => setNotes(e.target.value)}
-                            placeholder="What's on your mind? What made you feel this way?"
+                            placeholder="О чём вы думаете? Что заставило вас так себя чувствовать?"
                             rows={4}
                             className="notes-textarea"
                         />
@@ -127,13 +127,13 @@ const MainPage = () => {
                         type="button"
                         disabled={isLoading || !isAuthenticated}
                     >
-                        {isLoading ? 'Saving...' : 'Save Mood'}
+                        {isLoading ? 'Сохранение...' : 'Сохранить настроение'}
                     </button>
                 )}
 
                 {!isAuthenticated && (
                     <div className="auth-message">
-                        <p>Please log in to save your mood entries.</p>
+                        <p>Пожалуйста, войдите, чтобы сохранять записи о настроении.</p>
                     </div>
                 )}
             </div>

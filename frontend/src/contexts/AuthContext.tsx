@@ -19,7 +19,7 @@ interface User {
     first_name: string
     last_name: string
     bio?: string
-    avatar?: string | null
+    avatar_url?: string | null
 }
 
 interface AuthContextType {

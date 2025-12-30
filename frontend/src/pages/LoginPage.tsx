@@ -48,7 +48,7 @@ const LoginPage = () => {
                 })
             } else {
                 setErrors({
-                    non_field_errors: ['Invalid username or password'],
+                    non_field_errors: ['Неверное имя пользователя или пароль'],
                 })
             }
             setIsLoading(false)
@@ -67,9 +67,9 @@ const LoginPage = () => {
         <div className="login-page">
             <div className="login-container">
                 <div className="login-header">
-                    <h1 className="login-title">Welcome Back</h1>
+                    <h1 className="login-title">Добро пожаловать</h1>
                     <p className="login-subtitle">
-                        Sign in to continue tracking your mood
+                        Войдите, чтобы продолжить отслеживать своё настроение
                     </p>
                 </div>
 
@@ -81,7 +81,7 @@ const LoginPage = () => {
                     )}
 
                     <div className="form-group">
-                        <label htmlFor="username">Username *</label>
+                        <label htmlFor="username">Имя пользователя *</label>
                         <input
                             type="text"
                             id="username"
@@ -100,7 +100,7 @@ const LoginPage = () => {
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="password">Password *</label>
+                        <label htmlFor="password">Пароль *</label>
                         <input
                             type="password"
                             id="password"
@@ -123,15 +123,15 @@ const LoginPage = () => {
                         className="login-button"
                         disabled={isLoading}
                     >
-                        {isLoading ? 'Signing in...' : 'Sign In'}
+                        {isLoading ? 'Вход...' : 'Войти'}
                     </button>
                 </form>
 
                 <div className="login-footer">
                     <p>
-                        Don't have an account?{' '}
+                        Нет аккаунта?{' '}
                         <Link to="/register" className="register-link">
-                            Sign up
+                            Зарегистрироваться
                         </Link>
                     </p>
                 </div>

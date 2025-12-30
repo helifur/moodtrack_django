@@ -9,9 +9,9 @@ const Navigation = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
     const navItems = [
-        { path: '/', label: 'Home' },
-        { path: '/entries', label: 'Entries' },
-        { path: '/statistics', label: 'Statistics' },
+        { path: '/', label: 'Главная' },
+        { path: '/entries', label: 'Записи' },
+        { path: '/statistics', label: 'Статистика' },
     ]
 
     const toggleMobileMenu = () => {
@@ -21,8 +21,8 @@ const Navigation = () => {
     return (
         <nav className="navigation">
             <div className="navigation-container">
-                <Link to="/" className="navigation-logo">
-                    Mood Diary
+                    <Link to="/" className="navigation-logo">
+                    Дневник настроения
                 </Link>
 
                 {/* Desktop Navigation */}
@@ -43,7 +43,7 @@ const Navigation = () => {
                         to="/profile"
                         className={`navigation-link ${location.pathname === '/profile' ? 'active' : ''}`}
                     >
-                        {isAuthenticated && user ? user.username : 'Profile'}
+                        {isAuthenticated && user ? user.username : 'Профиль'}
                     </Link>
                 </div>
 
