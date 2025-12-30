@@ -5,8 +5,36 @@ from rest_framework import serializers
 from .models import User
 
 
+def validate_avatar_file(value):
+    """Validate avatar file type and size"""
+    if not value:
+        return value
+
+    # Check file type
+    allowed_types = ["image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp"]
+    content_type = getattr(value, "content_type", None)
+    if content_type and content_type not in allowed_types:
+        raise serializers.ValidationError(
+            "Please select an image file (JPEG, PNG, GIF, or WebP)."
+        )
+
+    # Check file size (max 5MB)
+    max_size = 5 * 1024 * 1024  # 5MB in bytes
+    file_size = getattr(value, "size", None)
+    if file_size and file_size > max_size:
+        raise serializers.ValidationError("Image size should be less than 5MB.")
+
+    return value
+
+
 class UserSerializer(serializers.ModelSerializer):
-    avatar = serializers.SerializerMethodField()
+    avatar = serializers.ImageField(
+        required=False,
+        allow_null=True,
+        validators=[validate_avatar_file],
+        write_only=True,
+    )
+    avatar_url = serializers.SerializerMethodField(method_name="get_avatar")
 
     class Meta:
         model = User
@@ -18,19 +46,21 @@ class UserSerializer(serializers.ModelSerializer):
             "last_name",
             "bio",
             "avatar",
+            "avatar_url",
         ]
-        read_only_fields = ["id"]
+        read_only_fields = ["id", "username"]
 
-    def get_avatar(self, obj):
-        if not obj.avatar:
-            return None
-
-        host = settings.BACKEND_MEDIA_HOST.rstrip("/")
-        return f"{host}{obj.avatar.url}"
+    def get_avatar(self, instance):
+        if instance.avatar:
+            host = settings.BACKEND_MEDIA_HOST.rstrip("/")
+            return f"{host}{instance.avatar.url}"
+        return None
 
     def update(self, instance, validated_data):
         if "avatar" in validated_data:
-            if validated_data["avatar"] == "" or validated_data["avatar"] is None:
+            avatar_value = validated_data["avatar"]
+            # Handle empty string or None for deletion
+            if avatar_value == "" or avatar_value is None:
                 if instance.avatar:
                     instance.avatar.delete(save=False)
                 validated_data["avatar"] = None

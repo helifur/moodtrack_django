@@ -15,5 +15,5 @@ class User(AbstractUser):
         return self.username
 
     class Meta:
-        verbose_name = "User"
-        verbose_name_plural = "Users"
+        verbose_name = "Пользователь"
+        verbose_name_plural = "Пользователи"
