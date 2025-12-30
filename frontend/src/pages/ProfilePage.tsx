@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../contexts/AuthContext'
+import { useTheme } from '../contexts/ThemeContext'
 import Toast from '../components/Toast'
 import './ProfilePage.css'
 import './LoginPage.css'
@@ -18,8 +19,7 @@ interface ProfileErrors {
 
 const ProfilePage = () => {
     const { user, logout, updateUser } = useAuth()
-    const [darkMode, setDarkMode] = useState(false)
-    const [notifications, setNotifications] = useState(true)
+    const { isDarkMode, toggleDarkMode } = useTheme()
     const [isEditing, setIsEditing] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
     const [errors, setErrors] = useState<ProfileErrors>({})
@@ -417,8 +417,8 @@ const ProfilePage = () => {
                             <label className="toggle-switch">
                                 <input
                                     type="checkbox"
-                                    checked={darkMode}
-                                    onChange={(e) => setDarkMode(e.target.checked)}
+                                    checked={isDarkMode}
+                                    onChange={toggleDarkMode}
                                 />
                                 <span className="toggle-slider"></span>
                             </label>
@@ -426,23 +426,6 @@ const ProfilePage = () => {
 
                         <div className="preference-divider"></div>
 
-                        {/* Notifications Toggle */}
-                        <div className="preference-item">
-                            <div className="preference-info">
-                                <h3 className="preference-label">Notifications</h3>
-                                <p className="preference-description">
-                                    Receive reminders to log your mood
-                                </p>
-                            </div>
-                            <label className="toggle-switch">
-                                <input
-                                    type="checkbox"
-                                    checked={notifications}
-                                    onChange={(e) => setNotifications(e.target.checked)}
-                                />
-                                <span className="toggle-slider"></span>
-                            </label>
-                        </div>
                     </div>
                 </section>
 

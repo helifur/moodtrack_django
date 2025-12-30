@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthContext'
+import { ThemeProvider } from './contexts/ThemeContext'
 import Layout from './components/Layout'
 import MainPage from './pages/MainPage'
 import RegisterPage from './pages/RegisterPage'
@@ -12,8 +13,9 @@ import LoginPage from './pages/LoginPage'
 function App() {
   return (
     <Router>
-      <AuthProvider>
-        <Layout>
+      <ThemeProvider>
+        <AuthProvider>
+          <Layout>
           <Routes>
             <Route path="/" element={<MainPage />} />
             <Route path="/register" element={<RegisterPage />} />
@@ -44,7 +46,8 @@ function App() {
             />
           </Routes>
         </Layout>
-      </AuthProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </Router>
   )
 }

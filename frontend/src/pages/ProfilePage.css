@@ -43,11 +43,11 @@
 }
 
 .card {
-    background: linear-gradient(135deg, var(--color-surface) 0%, #fefefe 100%);
+    background: var(--color-surface);
     border-radius: var(--radius-xl);
     padding: 2rem;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
-    border: 1px solid rgba(99, 102, 241, 0.1);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
@@ -67,8 +67,9 @@
 
 .card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
-    border-color: rgba(99, 102, 241, 0.2);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
+    opacity: 0.95;
 }
 
 .card:hover::before {
@@ -541,15 +542,15 @@
     gap: 1.5rem;
     align-items: stretch;
     padding: 2rem;
-    background: linear-gradient(135deg, var(--color-primary-light) 0%, rgba(99, 102, 241, 0.05) 100%);
+    background: var(--color-primary-light);
     border-radius: var(--radius-lg);
-    border: 2px dashed rgba(99, 102, 241, 0.2);
+    border: 2px dashed var(--color-border);
     transition: all 0.3s ease;
 }
 
 .avatar-upload-container:hover {
-    border-color: rgba(99, 102, 241, 0.4);
-    background: linear-gradient(135deg, var(--color-primary-light) 0%, rgba(99, 102, 241, 0.1) 100%);
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
 }
 
 .avatar-preview-section {
