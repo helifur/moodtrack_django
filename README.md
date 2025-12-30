@@ -17,7 +17,7 @@
 ## Tech Stack
 
 ### Backend
-- **Python 3.x**
+- **Python 3.12.12**
 - **Django 6.0** — веб-фреймворк
 - **Django REST Framework** — REST API
 - **djangorestframework-simplejwt** — JWT аутентификация
@@ -44,7 +44,7 @@
 
 1. **Клонируйте репозиторий:**
 ```bash
-git clone <repository-url>
+git clone https://github.com/helifur/moodtrack_django/
 cd moodproject
 ```
 
@@ -195,7 +195,7 @@ ER-диаграмма базы данных:
 
 **MoodEntry**
 - `user` — ForeignKey к User
-- `mood` — выбор настроения (happy, calm, sad, angry, tired)
+- `mood` — выбор настроения (счастливый, спокойный, грустный, злой, усталый)
 - `intensity` — интенсивность (1-10)
 - `date` — дата записи (автоматически)
 - `notes` — заметки (опционально)
@@ -230,16 +230,13 @@ moodproject/
 │   ├── mooddiary/       # Настройки Django проекта
 │   ├── manage.py
 │   └── db.sqlite3
-├── frontend/            # React приложение
-│   ├── src/
-│   │   ├── components/  # React компоненты
-│   │   ├── contexts/    # React Context (Auth, Theme)
-│   │   ├── pages/       # Страницы приложения
-│   │   └── utils/       # Утилиты (API функции)
-│   └── package.json
-└── docs/                # Документация
-    ├── er-diagram.png
-    └── architecture.png
+└── frontend/            # React приложение
+    ├── src/
+    │   ├── components/  # React компоненты
+    │   ├── contexts/    # React Context (Auth, Theme)
+    │   ├── pages/       # Страницы приложения
+    │   └── utils/       # Утилиты (API функции)
+    └── package.json
 ```
 
 ## License
