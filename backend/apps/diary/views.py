@@ -6,6 +6,14 @@ from .serializers import MoodEntrySerializer
 
 
 class MoodEntryViewSet(viewsets.ModelViewSet):
+    """
+    ViewSet для модели MoodEntry
+    Attributes:
+        queryset: QuerySet для модели MoodEntry
+        serializer_class: Serializer для модели MoodEntry
+        permission_classes: Список разрешений для viewSet
+    """
+
     queryset = MoodEntry.objects.all()
     serializer_class = MoodEntrySerializer
     permission_classes = [IsAuthenticated]

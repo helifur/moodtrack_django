@@ -4,6 +4,16 @@ from django.db import models
 
 
 class MoodEntry(models.Model):
+    """
+    Модель для записи настроения
+    Attributes:
+        mood: Выбор настроения
+        user: ForeignKey к модели User
+        date: Дата записи
+        intensity: Интенсивность настроения
+        notes: Заметки
+    """
+
     HAPPY = "happy"
     CALM = "calm"
     SAD = "sad"

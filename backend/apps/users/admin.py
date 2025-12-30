@@ -6,6 +6,10 @@ from .models import User
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
+    """
+    Admin для модели User
+    """
+
     list_display = (
         "username",
         "email",

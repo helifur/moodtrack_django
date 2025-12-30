@@ -5,6 +5,10 @@ from .models import MoodEntry
 
 @admin.register(MoodEntry)
 class MoodEntryAdmin(admin.ModelAdmin):
+    """
+    Admin для модели MoodEntry
+    """
+
     list_display = ("user", "mood", "intensity", "date", "notes_preview")
     list_filter = ("mood", "date", "intensity")
     search_fields = ("user__username", "user__email", "notes")

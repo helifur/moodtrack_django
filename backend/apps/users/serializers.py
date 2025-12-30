@@ -6,11 +6,11 @@ from .models import User
 
 
 def validate_avatar_file(value):
-    """Validate avatar file type and size"""
+    """Валидация файла аватара"""
     if not value:
         return value
 
-    # Check file type
+    # Проверка типа файла
     allowed_types = ["image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp"]
     content_type = getattr(value, "content_type", None)
     if content_type and content_type not in allowed_types:
@@ -18,7 +18,7 @@ def validate_avatar_file(value):
             "Please select an image file (JPEG, PNG, GIF, or WebP)."
         )
 
-    # Check file size (max 5MB)
+    # Проверка размера файла (максимум 5MB)
     max_size = 5 * 1024 * 1024  # 5MB in bytes
     file_size = getattr(value, "size", None)
     if file_size and file_size > max_size:
@@ -28,6 +28,8 @@ def validate_avatar_file(value):
 
 
 class UserSerializer(serializers.ModelSerializer):
+    """Serializer для модели User"""
+
     avatar = serializers.ImageField(
         required=False,
         allow_null=True,
@@ -51,15 +53,17 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "username"]
 
     def get_avatar(self, instance):
+        """Получение URL аватара"""
         if instance.avatar:
             host = settings.BACKEND_MEDIA_HOST.rstrip("/")
             return f"{host}{instance.avatar.url}"
         return None
 
     def update(self, instance, validated_data):
+        """Обновление данных пользователя"""
         if "avatar" in validated_data:
             avatar_value = validated_data["avatar"]
-            # Handle empty string or None for deletion
+            # Обработка пустой строки или None для удаления
             if avatar_value == "" or avatar_value is None:
                 if instance.avatar:
                     instance.avatar.delete(save=False)
@@ -68,6 +72,8 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class UserRegistrationSerializer(serializers.ModelSerializer):
+    """Serializer для регистрации пользователя"""
+
     password = serializers.CharField(
         write_only=True, required=True, validators=[validate_password]
     )
@@ -85,13 +91,13 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
         ]
 
     def validate(self, attrs):
+        """Валидация данных пользователя"""
         if attrs["password"] != attrs["password_repeat"]:
-            raise serializers.ValidationError(
-                {"password": "Password fields didn't match."}
-            )
+            raise serializers.ValidationError({"password": "Пароли не совпадают."})
         return attrs
 
     def create(self, validated_data):
+        """Создание пользователя"""
         validated_data.pop("password_repeat")
         user = User.objects.create_user(**validated_data)
         return user

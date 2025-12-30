@@ -8,6 +8,10 @@ from .serializers import UserRegistrationSerializer, UserSerializer
 
 
 class RegisterViewSet(viewsets.GenericViewSet):
+    """
+    ViewSet для регистрации пользователя
+    """
+
     queryset = User.objects.all()
     serializer_class = UserRegistrationSerializer
     permission_classes = [AllowAny]
@@ -34,6 +38,10 @@ class RegisterViewSet(viewsets.GenericViewSet):
 
 
 class UserProfileViewSet(viewsets.ModelViewSet):
+    """
+    ViewSet для профиля пользователя
+    """
+
     queryset = User.objects.all()
     serializer_class = UserSerializer
     permission_classes = [IsAuthenticated]
@@ -42,12 +50,12 @@ class UserProfileViewSet(viewsets.ModelViewSet):
         return self.request.user
 
     def list(self, request, *args, **kwargs):
-        """Get current user profile"""
+        """Получить текущий профиль пользователя"""
         return self.retrieve(request, *args, **kwargs)
 
     @action(detail=False, methods=["get", "patch"])
     def me(self, request):
-        """Get or update current user profile"""
+        """Получить или обновить текущий профиль пользователя"""
         if request.method == "GET":
             serializer = self.get_serializer(request.user)
             return Response(serializer.data)

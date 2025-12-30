@@ -3,6 +3,13 @@ from django.db import models
 
 
 class User(AbstractUser):
+    """
+    Модель для пользователя
+    Attributes:
+        bio: Био
+        avatar: Аватар
+    """
+
     bio = models.TextField(blank=True)
 
     def user_avatar_upload_path(instance, filename):
